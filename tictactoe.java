@@ -1,10 +1,15 @@
+import java.util.Random;
+
 public class tictactoe {
 
     static char[][] board = new char[3][3];
-
+    static boolean isHumanTurn;
+    static char humanSymbol;
     public static void main(String[] args) {
         initializeBoard();
         printBoard();
+        tossAndAssignSymbols();
+        displayTossResult();
     }
 
     static void initializeBoard() {
@@ -23,5 +28,27 @@ public class tictactoe {
             }
             System.out.println();
         }
+    }
+
+    static void tossAndAssignSymbols() {
+        Random rand = new Random();
+        isHumanTurn = rand.nextBoolean();
+        if (isHumanTurn) {
+            humanSymbol = 'X';
+        } else {
+            humanSymbol = 'O';
+        }
+    }
+
+    static void displayTossResult() {
+        if (isHumanTurn) {
+            System.out.println("You won the toss! You are '" + humanSymbol + "'.");
+        } else {
+            System.out.println("Computer won the toss! You are '" + humanSymbol + "'.");
+        }
+    }
+
+    public static char getHumanSymbol() {
+        return humanSymbol;
     }
 }
